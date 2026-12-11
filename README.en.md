@@ -73,7 +73,7 @@ start slightly before the server confirms.
 1. Minecraft 26.2 + Fabric Loader ≥ 0.19.5;
 2. Drop these three into `mods/`:
    `fabric-api-0.161.0+26.2.jar`, `fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar`,
-   `pingless-foraging-1.18.0.jar`;
+   `pingless-foraging-1.18.1.jar`;
    **delete any older `pingless-foraging-*.jar`** — two versions with the same mod id will clash;
 3. Java 25 is required (a hard requirement of 26.2).
 
@@ -273,7 +273,7 @@ use it and where.
 ```bash
 # JDK 25 required
 ./gradlew build
-# output: build/libs/pingless-foraging-1.18.0.jar
+# output: build/libs/pingless-foraging-1.18.1.jar
 ```
 
 Minecraft 26.x is no longer obfuscated, so there is no `mappings` configuration — official Mojang

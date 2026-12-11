@@ -1,0 +1,41 @@
+MoulConfig — bundled third-party notice
+=======================================
+
+Copyright (C) NotEnoughUpdates contributors
+
+This file is part of MoulConfig.
+
+MoulConfig is free software: you can redistribute it
+and/or modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version.
+
+MoulConfig is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with MoulConfig. If not, see <https://www.gnu.org/licenses/>.
+
+
+Upstream:
+  https://github.com/NotEnoughUpdates/MoulConfig
+  Maven: https://maven.notenoughupdates.org/releases/
+
+Bundled artifact:
+  org.notenoughupdates.moulconfig:modern-26.2:4.8.0
+
+How it is bundled in Pingless Foraging:
+  The artifact is shaded into this mod's jar unmodified, so its configuration
+  screen can be opened with /pinglessforaging. The library's own
+  fabric.mod.json, pack.mcmeta and access-widener file are excluded during
+  packaging; its access-widener rules are merged into this mod's
+  pingless_foraging.accesswidener. No MoulConfig source code was modified.
+
+Full licence text of the GNU Lesser General Public License v3.0 is provided in
+the LICENSE file at the root of this jar.
+
+Vendored dependency inside the same artifact:
+  libninepatch — Mozilla Public License 2.0
+  See licenses/libninepatch-MPL-2.0.txt

@@ -66,7 +66,7 @@ Sweep 200 砍 Fig 树干 → `10 / 220 = 0.045s`，一次 1 + 15 = 16 块。
 1. Minecraft 26.2 + Fabric Loader ≥ 0.19.5；
 2. 把这三个放进 `mods/`：
    `fabric-api-0.161.0+26.2.jar`、`fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar`、
-   `pingless-foraging-1.18.0.jar`；
+   `pingless-foraging-1.18.1.jar`；
    **旧的 `pingless-foraging-*.jar` 必须删掉**，同 id 两个版本会打架；
 3. 需要 Java 25（26.2 的硬要求）。
 
@@ -245,7 +245,7 @@ Aesthetic / 客户端信息类 mod 的解释权在官方，**是否算违规由 
 ```bash
 # 需要 JDK 25
 ./gradlew build
-# 产物：build/libs/pingless-foraging-1.18.0.jar
+# 产物：build/libs/pingless-foraging-1.18.1.jar
 ```
 
 26.x 的 Minecraft 不再混淆，所以没有 `mappings` 配置，用的就是 Mojang 官方类名。
