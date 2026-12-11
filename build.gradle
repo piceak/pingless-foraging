@@ -1,0 +1,100 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.version
+group = project.group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	// Loom 会自动加 Minecraft / Fabric 的仓库
+	// MoulConfig（NEU 的配置界面库）
+	maven {
+		name = 'NEU'
+		url = 'https://maven.notenoughupdates.org/releases/'
+	}
+}
+
+// 要打进自己 jar 的库：MoulConfig 本体 + 它依赖的 Kotlin 运行时
+configurations {
+	bundled
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	// MoulConfig 需要打开几个 GuiGraphicsExtractor 的成员
+	accessWidenerPath = file("src/main/resources/pingless_foraging.accesswidener")
+
+	mods {
+		"pingless_foraging" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// MoulConfig 有和 26.2 对应的模块：modern-26.2
+	implementation "org.notenoughupdates.moulconfig:modern-${project.minecraft_version}:${project.moulconfig_version}"
+	bundled "org.notenoughupdates.moulconfig:modern-${project.minecraft_version}:${project.moulconfig_version}"
+
+	// Kotlin 运行时不打包，改由 Fabric Language Kotlin 提供（省 1.7 MB）
+	compileOnly "net.fabricmc:fabric-language-kotlin:${project.flk_version}"
+}
+
+// MoulConfig 官方推荐 shadow + relocate；这里用 Gradle 自带的 jar 合并，
+// 效果一样（类进同一个 jar），没必要再多挂一个 shadow 插件。
+tasks.named('jar') {
+	def bundledJars = configurations.bundled
+	def moulConfigJars = bundledJars.filter { it.name.startsWith('modern-') }
+
+	from({ moulConfigJars.collect { zipTree(it) } }) {
+		exclude 'META-INF/MANIFEST.MF'
+		exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
+		// 库自带的 mod 元数据 / accesswidener 不能顶掉我们的
+		exclude 'fabric.mod.json'
+		exclude 'moulconfig.accesswidener'
+		exclude 'pack.mcmeta'
+		// MoulConfig 里带的其实是内嵌 libninepatch 的 MPL-2.0
+		rename 'LICENSE', 'licenses/libninepatch-MPL-2.0.txt'
+	}
+	// 本体协议（LGPL-3.0）全文
+	from('LICENSE')
+
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+}
+

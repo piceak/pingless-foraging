@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "dev.workbuddy.pf.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"LevelExtractorMixin",
+		"MultiPlayerGameModeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

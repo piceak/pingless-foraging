@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "pingless_foraging",
+	"version": "${version}",
+	"name": "Pingless Foraging",
+	"description": "Hypixel Galatea 伐木的纯客户端视觉预测：按 Sweep/Toughness 算出破坏时间，到点后本地不渲染那几块木头。不改方块、不发包。",
+	"authors": [
+		"WorkBuddy"
+	],
+	"license": "LGPL-3.0-only",
+	"environment": "client",
+	"accessWidener": "pingless_foraging.accesswidener",
+	"entrypoints": {
+		"client": [
+			"dev.workbuddy.pf.PinglessForaging"
+		]
+	},
+	"mixins": [
+		{
+			"config": "pingless_foraging.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": ">=1.14.2"
+	}
+}

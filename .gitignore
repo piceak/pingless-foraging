@@ -1,0 +1,21 @@
+# Gradle / Loom
+.gradle/
+build/
+logs/
+run/
+
+# 产物（发布走 Releases，不入库）
+dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# 系统 / 杂项
+.DS_Store
+Thumbs.db
+*.log
