@@ -66,7 +66,7 @@ Sweep 200 砍 Fig 树干 → `10 / 220 = 0.045s`，一次 1 + 15 = 16 块。
 1. Minecraft 26.2 + Fabric Loader ≥ 0.19.5；
 2. 把这三个放进 `mods/`：
    `fabric-api-0.161.0+26.2.jar`、`fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar`、
-   `pingless-foraging-1.15.0.jar`；
+   `pingless-foraging-1.18.0.jar`；
    **旧的 `pingless-foraging-*.jar` 必须删掉**，同 id 两个版本会打架；
 3. 需要 Java 25（26.2 的硬要求）。
 
@@ -118,9 +118,10 @@ Sweep 200 砍 Fig 树干 → `10 / 220 = 0.045s`，一次 1 + 15 = 16 块。
 
 左边一列两个分类：
 
-- **Guide** —— 七段说明（这是什么、填 Sweep、设 ping、高级选项、命令、常见问题、合规提醒）。
-  **一行一条**：MoulConfig 的 InfoText 卡片高度固定，一段多行文字塞进去会被裁成一条，
-  所以正文按行拆开，每行都放在标题位（正常字号、居中），最后是「我已经阅读」开关（纯标记）。
+- **Guide** —— 五段说明（这是什么、填 Sweep、设 ping、高级选项、命令），每段是「居中标题 + 整段正文」。
+  MoulConfig 自带的 InfoText 卡片高度固定、描述被挤在左边三分之一，长段落塞进去会被缩字号再裁掉，
+  所以本 mod 自己实现了 `ParagraphEditor`：标题居中、正文按面板宽度换行、字号恒定、卡片高度跟着行数走。
+  最后是「我已经阅读」开关（纯标记）。
 - **Animation** —— 日常只用两个：**Sweep**（文本框，四位数能完整显示）和 **ping**（固定值，
   默认 60）。下面「高级」折叠里有：减去 ping 的免额（默认 60，数字越大动画越快）、
   额外延迟、超时倍率、搜索半径、单次最多块数。改完立即生效，和
@@ -193,7 +194,7 @@ Fig 会被扣掉几乎全部——因为它本来 1400 sweep 只要 6.5ms 就砍
 - Sweep 0～1400，列宽 100，共 15 列；ping 行 0,30,…,510 再补一行 520。
 - 完整表：仓库里的 `dist/sweep-deduction-table.csv`（fig 树枝/树干、mangrove 树枝/树干、helix 各一张）。
 
-ping 取最近 5 次采样的平均（每秒采一次），避免档位来回跳。
+ping 用的是你在配置里填的固定值，不做采样、不自动读。
 
 ---
 
@@ -244,7 +245,7 @@ Aesthetic / 客户端信息类 mod 的解释权在官方，**是否算违规由 
 ```bash
 # 需要 JDK 25
 ./gradlew build
-# 产物：build/libs/pingless-foraging-1.15.0.jar
+# 产物：build/libs/pingless-foraging-1.18.0.jar
 ```
 
 26.x 的 Minecraft 不再混淆，所以没有 `mappings` 配置，用的就是 Mojang 官方类名。
